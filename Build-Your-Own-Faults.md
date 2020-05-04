@@ -230,7 +230,8 @@ import io.eiichiro.prodigy.Validator;
 import io.eiichiro.prodigy.Violation;
 
 @Named("awesome")
-public class AwesomeFault extends Fault implements Validator, Controller, Interceptor {
+public class AwesomeFault extends Fault implements
+    Validator, Controller, Interceptor {
   ...
 ```
 
@@ -248,7 +249,8 @@ import io.eiichiro.prodigy.Validator;
 import io.eiichiro.prodigy.Violation;
 
 @Named("awesome")
-public class AwesomeFault extends Fault implements Validator, Controller, Interceptor {
+public class AwesomeFault extends Fault implements
+    Validator, Controller, Interceptor {
   ...
 
   @Override
@@ -272,6 +274,7 @@ import io.eiichiro.prodigy.Prodigy;
 
 public class YourApp {
   ...
+
   private SomeClient client = Prodigy.adapt(buildSomeClient());
 
   public void doSomething() {
@@ -283,3 +286,40 @@ public class YourApp {
 Client object passed to `adapt()` must be an interface type. If you pass the object as a class type, Prodigy throws an exception.
 
 Also you need to add the managed IAM policy named `prodigy-<YOUR_PROFILE>-<YOUR_REGION>` to the IAM role or IAM user for your application to have access to Prodigy resources.
+
+Fault Declaration File
+---
+Finally you need to create fault declaration file named `prodigy.faults` to be located in the root of JAR file to be deployed.
+
+Save the file in `${basedir}/src/main/resources` directory in your Maven project like this.
+
+```
+your-faults
+|-- pom.xml
+`-- src
+    |-- main
+    |   |-- java
+    |   |   `-- com
+    |   |       `-- example
+    |   |           `-- faults
+    |   |               `-- AwesomeFault.java
+    |   `-- resources
+    |       `-- prodigy.faults
+```
+
+And declare the fully qualified name of the fault classes to be added to the Prodigy deployment in the file.
+
+```
+# Comment here
+com.example.faults.AwesomeFault
+```
+
+Prodigy skips reading the lines start with `#` and ignores to load classes that do not extend `io.eiichiro.prodigy.Fault` or not found in the classpath.
+
+Type the following command at the project root directory to package JAR file with all dependencies.
+
+```
+$ mvn package
+```
+
+You will find a JAR file the name ends with `jar-with-dependencies.jar`. Now you can pass it to `push` command to deploy.
