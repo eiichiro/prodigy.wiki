@@ -34,3 +34,31 @@ Interceptor
   - Type: `String`
 
 The following pairs of `statusCode` and `errorCode` are valid for identifying exception to be thrown. Any other cases cause violations at the validation.
+
+| statusCode | errorCode |
+| --- | --- |
+| `400` | `"AccessDeniedException"` |
+| `400` | `"IncompleteSignature"` |
+| `400` | `"InvalidAction"` |
+| `400` | `"InvalidParameterCombination"` |
+| `400` | `"InvalidParameterValue"` |
+| `400` | `"InvalidQueryParameter"` |
+| `400` | `"MissingAction"` |
+| `400` | `"MissingParameter"` |
+| `400` | `"RequestExpired"` |
+| `400` | `"ThrottlingException"` |
+| `400` | `"ProvisionedThroughputExceededException"` |
+| `400` | `"RequestLimitExceeded"` |
+| `400` | `"ResourceNotFoundException"` |
+| `400` | `"ItemCollectionSizeLimitExceededException"` |
+| `400` | `"ConditionalCheckFailedException"` |
+| `400` | `"TransactionConflictException"` |
+| `403` | `"InvalidClientTokenId"` |
+| `403` | `"MissingAuthenticationToken"` |
+| `403` | `"OptInRequired"` |
+| `404` | None |
+| `404` | `"MalformedQueryString"` |
+| `500` | `"InternalFailure"` |
+| `500` | `"InternalServerError"` |
+| `503` | None |
+| `503` | `"ServiceUnavailable"` |
