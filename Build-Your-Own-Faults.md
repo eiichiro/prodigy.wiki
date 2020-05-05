@@ -55,6 +55,8 @@ Also add `maven-assembly-plugin` plugin to package JAR file with all dependencie
 
 This diagram describes the general structure of fault classes.
 
+![](https://github.com/eiichiro/prodigy/wiki/images/fault.png)
+
 First, every fault class must extend `io.eiichiro.prodigy.Fault`.
 
 ```java
