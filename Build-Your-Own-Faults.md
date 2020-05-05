@@ -235,7 +235,7 @@ public class AwesomeFault extends Fault implements
   ...
 ```
 
-And modify invocations to apply the fault in `apply()` method. `io.eiichiro.prodigy.Invocation` object represents every method invocation stuff like object and method invoked, arguments, the invocation result and an exception to be thrown. You can make sure the invocation is the target to intercept with the object and method in the passed `Invocation` and modify the arguments, the invocation result and an exception to be thrown with/without the original invocation. If you want to let the original invocation proceed, call `proceed()` method on the `Invocation` object. If you return `true` as the return value, Prodigy gets back the invocation result to the client immediately, and if you return `false`, Prodigy continues to invoke `apply()` method on other active interceptors if there are.
+And manipulate invocations to apply the fault in `apply()` method. `io.eiichiro.prodigy.Invocation` object represents every method invocation stuff like object and method invoked, arguments, the invocation result and an exception to be thrown. You can make sure the invocation is the target to intercept with the object and method in the passed `Invocation` and manipulate the arguments, the invocation result and an exception to be thrown with/without the original invocation. If you want to let the original invocation proceed, call `proceed()` method on the `Invocation` object. If you return `true` as the return value, Prodigy gets back the invocation result to the client immediately, and if you return `false`, Prodigy continues to invoke `apply()` method on other active interceptors if there are.
 
 ```java
 package com.example.faults;
@@ -256,7 +256,7 @@ public class AwesomeFault extends Fault implements
   @Override
   public boolean apply(Invocation invocation) throws Throwable {
     // Checking if the invocation is the target to intercept here
-    // Modifying the invocation here
+    // Manipulating the invocation here
     return true;  // if the fault has been applied and gets back to the client
   }
 
