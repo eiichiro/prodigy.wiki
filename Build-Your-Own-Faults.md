@@ -164,7 +164,7 @@ If you want to access to some AWS resources for the validation, you can modify t
 
 Controller
 ---
-There are two types of simulating failures in Prodigy. The first one is Controller type, which controls some resources externally to simulate failures like changing route table settings or triggering database failover.
+There are two types of simulating failures in Prodigy. The first one is Controller type, which controls some resources externally to simulate failures like changing route table settings or shutting down virtual machines randomly.
 
 You can add a capability of controlling resources to fault classes by implementing `io.eiichiro.prodigy.Controller`.
 
@@ -216,7 +216,7 @@ If you want to access to some AWS resources for the validation, you can modify t
 
 Interceptor
 ---
-The second type of simulating failures in Prodigy is Interceptor, which intercepts invocations of some resources and modifies them in an application to simulate failures like returning specific HTTP errors or delaying responses in some serverless services.
+The second type of simulating failures in Prodigy is Interceptor, which intercepts invocations of some resources and manipulates them in an application to simulate failures like returning specific HTTP errors or delaying responses in some serverless services.
 
 You can add a capability of intercepting resource invocations to fault classes by implementing `io.eiichiro.prodigy.Interceptor`.
 
