@@ -1,4 +1,4 @@
-If you want to understand how Prodigy works, walk through the following explanation. The diagram here describes overall architecture of Prodigy.
+If you want to understand how Prodigy works, walk through the following description. The diagram here represents overall architecture of Prodigy.
 
 ![](https://github.com/eiichiro/prodigy/wiki/images/arch.jpg)
 
